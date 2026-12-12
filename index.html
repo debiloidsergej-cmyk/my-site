@@ -10,37 +10,57 @@
       margin: 0;
       min-height: 100vh;
       padding: 28px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
       background: #080808;
       color: #fff;
       font-family: Arial, sans-serif;
-      text-align: center;
+    }
+    .top {
+      width: min(1200px, 100%);
+      margin: 0 auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
     }
     h1 {
+      flex: 1;
       margin: 0;
-      max-width: 1000px;
       color: #ff3030;
-      font-size: clamp(32px, 8vw, 76px);
+      font-size: clamp(28px, 5vw, 64px);
       line-height: 1.08;
       font-weight: 900;
+      text-align: center;
       overflow-wrap: anywhere;
+    }
+    .side-photo {
+      display: block;
+      width: min(42%, 440px);
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 12px;
     }
     video {
       display: block;
       width: min(100%, 1000px);
       max-height: 75vh;
+      margin: 0 auto;
       background: #000;
       border-radius: 12px;
+    }
+    @media (max-width: 650px) {
+      .top { flex-direction: column; gap: 18px; }
+      h1 { width: 100%; font-size: clamp(28px, 8vw, 46px); }
+      .side-photo { width: min(100%, 440px); max-height: 300px; }
     }
   </style>
 </head>
 <body>
-  <h1>СМОТРИТЕ НАХЦЙ БУДКА, ХАЧ, ИЛЬЯ КАК НАДО МОГАТЬ</h1>
-  <video controls playsinline preload="metadata">
+  <header class="top">
+    <h1>СМОТРИТЕ НАХЦЙ БУДКА, ХАЧ, ИЛЬЯ КАК НАДО МОГАТЬ</h1>
+    <img class="side-photo" src="photo.jpg" alt="Изображение рядом с заголовком">
+  </header>
+
+  <video controls autoplay muted playsinline preload="auto">
     <source src="video.mp4" type="video/mp4">
     Ваш браузер не поддерживает воспроизведение видео.
   </video>
